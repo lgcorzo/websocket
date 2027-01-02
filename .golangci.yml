@@ -1,27 +1,24 @@
-linters-settings:
-  misspell:
-    locale: US
-
-  gofumpt:
-    extra-rules: false
-
-  revive:
-    rules:
-      - name: unused-parameter
-        disabled: true
-
+version: "2"
 linters:
-  disable-all: true
+  default: none
   enable:
-    - typecheck
-    - goimports
-    - misspell
     - govet
-    - revive
     - ineffassign
+    - misspell
     - prealloc
+    - revive
     - unconvert
+  settings:
+    misspell:
+      locale: US
+    revive:
+      rules:
+        - name: unused-parameter
+          disabled: true
+formatters:
+  enable:
     - gofumpt
-
-issues:
-  exclude-use-default: false
+    - goimports
+  settings:
+    gofumpt:
+      extra-rules: false
